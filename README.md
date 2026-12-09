@@ -1,5 +1,7 @@
 # MCP vs API: one IP lookup, measured both ways
 
+Write-up: [MCP vs API for AI Agents: What an MCP Server Costs Your Agent](https://dev.to/abdullah_afzal/mcp-vs-api-for-ai-agents-what-an-mcp-server-costs-your-agent-3dle)
+
 This script measures the same IP lookup wired into an agent two ways:
 
 - **Path A:** a hand-written function-calling tool that calls the ipgeolocation.io REST API (`/v3/ipgeo`).
