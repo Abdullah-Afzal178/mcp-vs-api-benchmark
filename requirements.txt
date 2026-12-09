@@ -1,0 +1,4 @@
+requests>=2.32
+tiktoken>=0.14
+openai>=3.66   # only for path_b_openai.py
+pytest>=9.0    # offline tests
