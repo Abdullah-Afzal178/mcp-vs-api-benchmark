@@ -19,6 +19,8 @@ The run was made from a cloud machine in San Francisco. Tokens were counted with
 | Latency p50 / p95 (30 IPs) | 35 / 40 ms | 279 / 322 ms |
 | Two tools (lookup + security) | 362 tokens | 1,204 tokens |
 
+MCP tool definitions are counted as each tool's name, description and `inputSchema`; the raw `tools/list` response, every field included, is 19,536 tokens. Latency uses 30 different IPs, so no IP repeats within a run, but the harness doesn't force a cache bypass.
+
 Raw output is in `results/`. Your numbers will differ with location and over time, and that's the point of publishing the script.
 
 ## Run it
@@ -45,7 +47,7 @@ The measurements spend credits on your key. `--runs` sets how many IPs go into t
 | `path_b_openai.py` | Path B through OpenAI's `mcp` tool in the Responses API |
 | `wire_trace.py` | One `tools/call` on the wire, next to the same REST request |
 | `probe_extra.py` | The follow-up probes from the first run (bad-key tool call, response headers, result `_meta`) |
-| `tests/` | Offline tests with fake transports. No key or network needed |
+| `tests/` | Offline tests with fake transports. No API key needed; tiktoken downloads its encoding file on first run |
 
 ## Tests
 
@@ -57,7 +59,7 @@ python -m pytest -q
 
 ## What it doesn't measure
 
-- The tokens a model actually bills for tool definitions. Each provider wraps definitions in its own format, so treat the counts as close, not exact.
+- The tokens a model actually bills for tool definitions. Each provider wraps definitions in its own format, so treat the counts as a local measure of what each path sends, not billed tokens.
 - End-to-end agent latency, which needs a model in the loop.
 - Credits on the MCP side. MCP results carry no cost or cache field, so the script records only what REST reports in `X-Credits-Charged`.
 
