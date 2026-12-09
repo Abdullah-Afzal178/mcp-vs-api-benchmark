@@ -1,0 +1,22 @@
+{
+  "request_json": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "lookup_ip",
+      "arguments": {
+        "ip": "8.8.8.8",
+        "fields": "location.city,asn.organization"
+      }
+    }
+  },
+  "status": 200,
+  "raw_response_body": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"location\\\": {\\n    \\\"city\\\": \\\"Mountain View\\\"\\n  },\\n  \\\"asn\\\": {\\n    \\\"organization\\\": \\\"Google LLC\\\"\\n  },\\n  \\\"ip\\\": \\\"8.8.8.8\\\"\\n}\"}],\"structuredContent\":{\"data\":{\"location\":{\"city\":\"Mountain View\"},\"asn\":{\"organization\":\"Google LLC\"},\"ip\":\"8.8.8.8\"}}},\"jsonrpc\":\"2.0\",\"id\":2}",
+  "protocol": "2025-06-18",
+  "rest_same_fields": {
+    "status": 200,
+    "credits": "1",
+    "body": "{\"ip\":\"8.8.8.8\",\"location\":{\"city\":\"Mountain View\"},\"asn\":{\"organization\":\"Google LLC\"}}"
+  }
+}

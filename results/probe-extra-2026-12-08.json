@@ -1,0 +1,32 @@
+{
+  "bad_key_tool_call": {
+    "is_error": true,
+    "text": "Error: IPGeolocation.io API authentication error (HTTP 401)\nUpstream message: Provided API key is not valid. Contact technical support for assistance at support@ipgeolocation.io\nGuidance: Check IPGEOLOCATION_API_KEY, confirm the key is active, and confirm the requested endpoint is available on the current plan."
+  },
+  "floor_mcp_unauthenticated_post": {
+    "n": 15,
+    "p50_ms": 203.2,
+    "min_ms": 194.7
+  },
+  "floor_rest_private_ip_423": {
+    "n": 15,
+    "p50_ms": 37.3,
+    "min_ms": 35.3
+  },
+  "mcp_tools_list_keepalive": {
+    "n": 10,
+    "p50_ms": 241.2,
+    "min_ms": 225.5
+  },
+  "rest_headers": {
+    "X-Credits-Charged": "1"
+  },
+  "mcp_result_keys": [
+    "content",
+    "structuredContent"
+  ],
+  "mcp_result_meta": null,
+  "mcp_result_text": "{\n  \"location\": {\n    \"city\": \"Berkeley\"\n  },\n  \"ip\": \"9.9.9.9\"\n}",
+  "mcp_repeat_same_args_identical": true,
+  "mcp_repeat_meta": null
+}
